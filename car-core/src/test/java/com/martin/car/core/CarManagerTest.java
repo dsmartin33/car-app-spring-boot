@@ -7,7 +7,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.util.LinkedList;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -34,7 +34,7 @@ class CarManagerTest {
     void addCar_savesCarAndKeepsListSortedByType() {
         // The mock repository returns null from save() unless we tell it to return the car it was given.
         when(repository.save(any(Car.class))).thenAnswer(invocation -> invocation.getArgument(0));
-        List<Car> cars = new LinkedList<>();
+        List<Car> cars = new ArrayList<>();
         Truck truck = newTruck();
         Sedan sedan = newSedan();
 
@@ -78,7 +78,7 @@ class CarManagerTest {
     @Test
     void updateCarByVin_savesTheCarAfterTheUserEditsIt() {
         Sedan sedan = newSedan();
-        List<Car> cars = new LinkedList<>(List.of(sedan));
+        List<Car> cars = new ArrayList<>(List.of(sedan));
 
         // VIN to look up, menu option 1 (owner's name), the new name, then menu option 11 (exit).
         manager.updateCarByVin(scanner(SEDAN_VIN, "1", "jane doe", "11"), validator, cars);
@@ -89,7 +89,7 @@ class CarManagerTest {
 
     @Test
     void updateCarByVin_doesNotSaveAnythingWhenVinIsNotFound() {
-        List<Car> cars = new LinkedList<>(List.of(newSedan()));
+        List<Car> cars = new ArrayList<>(List.of(newSedan()));
 
         manager.updateCarByVin(scanner(OTHER_VIN), validator, cars);
 
@@ -102,7 +102,7 @@ class CarManagerTest {
     void deleteCarByVin_removesTheCarFromTheRepositoryAndTheList() {
         Sedan sedan = newSedan();
         Truck truck = newTruck();
-        List<Car> cars = new LinkedList<>(List.of(sedan, truck));
+        List<Car> cars = new ArrayList<>(List.of(sedan, truck));
 
         manager.deleteCarByVin(scanner(TRUCK_VIN), validator, cars);
 
@@ -113,7 +113,7 @@ class CarManagerTest {
     @Test
     void deleteCarByVin_doesNothingWhenVinIsNotFound() {
         Sedan sedan = newSedan();
-        List<Car> cars = new LinkedList<>(List.of(sedan));
+        List<Car> cars = new ArrayList<>(List.of(sedan));
 
         manager.deleteCarByVin(scanner(OTHER_VIN), validator, cars);
 
@@ -123,7 +123,7 @@ class CarManagerTest {
 
     @Test
     void deleteAllCars_clearsTheRepositoryAndTheList() {
-        List<Car> cars = new LinkedList<>(List.of(newSedan(), newTruck()));
+        List<Car> cars = new ArrayList<>(List.of(newSedan(), newTruck()));
 
         manager.deleteAllCars(cars);
 
@@ -133,7 +133,7 @@ class CarManagerTest {
 
     @Test
     void deleteAllCars_doesNotTouchTheRepositoryWhenTheListIsEmpty() {
-        manager.deleteAllCars(new LinkedList<>());
+        manager.deleteAllCars(new ArrayList<>());
 
         verify(repository, never()).deleteAll();
     }

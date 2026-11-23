@@ -23,7 +23,7 @@ public class CarManager {
      * @return a new list of all persisted cars, sorted by type
      */
     public List<Car> loadCars() {
-        List<Car> cars = new LinkedList<>(repository.findAll());
+        List<Car> cars = new ArrayList<>(repository.findAll());
         carSortByType(cars);
         return cars;
     }

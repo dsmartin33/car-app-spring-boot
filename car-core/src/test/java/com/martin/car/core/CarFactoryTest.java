@@ -3,7 +3,7 @@ package com.martin.car.core;
 import com.martin.car.model.*;
 import org.junit.jupiter.api.Test;
 
-import java.util.LinkedList;
+import java.util.ArrayList;
 import java.util.List;
 
 import static com.martin.car.core.TestCars.*;
@@ -26,7 +26,7 @@ class CarFactoryTest {
                 "automatic",          // transmission
                 "yes",                // luxury package
                 "15.1"                // trunk size
-        ), validator, new LinkedList<>());
+        ), validator, new ArrayList<>());
 
         assertThat(sedan.toString()).contains(
                 "Owner's Name: John Smith",
@@ -54,7 +54,7 @@ class CarFactoryTest {
                 "no",                 // diesel engine
                 "4wd",                // drive type
                 "9000"                // towing capacity
-        ), validator, new LinkedList<>());
+        ), validator, new ArrayList<>());
 
         assertThat(truck.toString()).contains(
                 "Owner's Name: Ann Lee",
@@ -72,7 +72,7 @@ class CarFactoryTest {
     @Test
     void createSedan_rejectsVinThatAlreadyExistsAndAsksAgain() {
         Sedan firstSedan = newSedan();
-        List<Car> cars = new LinkedList<>(List.of(firstSedan));
+        List<Car> cars = new ArrayList<>(List.of(firstSedan));
 
         Sedan secondSedan = factory.createSedan(scanner(
                 "a", "b", "2020", "x", "y",
@@ -91,7 +91,7 @@ class CarFactoryTest {
                 "abc",          // string is invalid for a year, will be rejected
                 "2020",        // valid year
                 "x", "y", SEDAN_VIN, "compact", "manual", "no", "10"
-        ), validator, new LinkedList<>());
+        ), validator, new ArrayList<>());
 
         assertThat(sedan.getYear()).isEqualTo((short)2020);
     }
