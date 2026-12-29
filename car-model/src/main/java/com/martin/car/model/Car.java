@@ -64,7 +64,7 @@ public abstract class Car {
     /**
      * Runs this vehicle type's interactive update menu until the user exits.
      * <p>
-     * Changes are made on this object only; the caller must save it to persist them.
+     * Changes are made on this object only; the caller method will save it to persist them.
      *
      * @param scanner   input source for menu choices and new values
      * @param validator validates all user input
